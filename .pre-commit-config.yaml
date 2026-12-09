@@ -1,0 +1,50 @@
+# See https://pre-commit.com for more information
+# See https://pre-commit.com/hooks.html for more hooks
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace       # 删除每行末尾多余空白
+      - id: end-of-file-fixer         # 文件末尾有且仅有一个空行
+      - id: check-added-large-files
+
+  # 使用宿主机的shellcheck和shfmt
+  - repo: https://github.com/jumanjihouse/pre-commit-hooks
+    rev: 3.0.0
+    hooks:
+      - id: shellcheck
+      - id: shfmt
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.6
+    hooks:
+    - id: ruff-check
+      args:
+        [ --fix ]
+    - id: ruff-format
+
+# 查一下pretty-format-java的建议
+# - repo: https://github.com/macisamuele/language-formatters-pre-commit-hooks  # Java 层:format
+#  rev: v2.16.0
+#  hooks:
+#  - id: pretty-format-java
+#    args: [--google-java-formatter-version=1.28.0, --autofix]
+#    files: ^backend-cloud/.*\.java$
+
+# google风格的java linter，查一下
+#- repo: https://github.com/fabasoad/pre-commit-checkstyle      # Java 层:lint
+#  rev: v0.1.10
+#  hooks:
+#  - id: checkstyle
+#    args: [-c, backend-cloud/checkstyle.xml]   # 见 §5.2
+#    files: ^backend-cloud/.*\.java$
+
+# 使用本地eslint校验
+#- repo: local                                                 # 前端层:eslint
+#  hooks:
+#  - id: frontend-eslint
+#    name: eslint (frontend-vue3)
+#    entry: pnpm --dir frontend-vue3 run lint:eslint:check
+#    language: system
+#    files: ^frontend-vue3/.*\.(js|ts|vue)$
+

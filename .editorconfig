@@ -1,0 +1,18 @@
+# 根配置，不再向上查找
+root=true
+
+# 通用配置
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+tab_width = 4
+
+# 前端语言特殊缩进
+[*.{html,htm,css,scss,sass,less,js,mjs,cjs,jsx,mts,cts,tsx,vue,astro,json,jsonc,json5,md,mdx,yaml,yml}]
+indent_size = 2
+tab_width = 2
+

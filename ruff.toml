@@ -1,0 +1,135 @@
+# 全局ruff配置
+line-length = 88
+indent-width = 4
+
+# 全仓当前各子项目均为 ==3.11.13；commons 因需兼容低版本另在 commons/ruff.toml 覆盖。
+target-version = "py313"
+
+[lint]
+extend-select = [
+    "A", # 校验变量名和Python内置变量名冲突
+    "ARG", # 检测未使用的函数/方法参数
+    "B", # 常见bug
+    "BLE", # 禁止盲目except裸Exception
+    "C4", # 推荐更好的表达式/生成式等
+    # "D", # python doc string优化
+    "ERA", # 注释的死代码
+    "F", # 来自pyflakes的规则组，有逻辑问题，import，未定义名等
+    "FURB", # 淘汰过时写法，启动现代化重构
+    "G", # logging相关问题
+    "I", # isort，import排序等问题
+    "INT", # gettext 国际化用法
+    "ISC", # 隐式字符串拼接检查
+    "ICN", # 强制著名package使用预定的alias
+    "N", # pep8命名规范
+    "NPY", # 检查numpy中弃用或过时的API
+    "PERF", # 影响性能的反模式检查
+    "PIE", # 查若干可简化的代码
+    "PT", # 查pytest的反模式
+    "PTH", # 查pathlib和os.path的反模式，有点困难
+    "PYI", # 查.pyi
+    "Q", # 查引号风格
+    "RET", # 查return
+    "RUF", # 查ruff独有的规则
+    "RSE", # 查raise的反模式
+    # "S", # 查安全漏洞
+    "SIM", # 查可简化的典型代码，如简化if else与三元表达式
+    "T20", # 查残留print/pprint
+    "TC", # 查类型检查
+    "TCH", # 同TC，历史遗留
+    "TID", # 查import整洁
+    "TRY", # 查异常处理的反模式
+    "UP", # 查可升级的旧语法
+    "YTT", # 查sys.version
+]
+ignore = [
+    "ARG002", # 未使用的方法参数
+    "B905",   # zip()必须使用strict
+    "BLE001", # 禁止catch Exception，只能catch具体Exception
+    # D100,101,102,103,104,107：模块，公开类，公开方法，公开函数，__init__方法，package的__init
+    # 以上位点的docstring缺失
+#    "D100",
+#    "D101",
+#    "D102",
+#    "D103",
+#    "D104",
+#    "D107",
+#    "D205",     # 摘要行后空一行
+#    "D206",     # docstring的缩进用空格而不是tab
+    "ERA001",   # 注释中不应该出现代码
+    "I001",     # import顺序，这个交给Pycharm
+    "ISC001",   # 隐式字符串拼接问题。交给formatter处理
+    "N802",     # 函数名全消息
+    "N818",     # 异常类以Error结尾
+    "PT011",    # pytest.raises需要match
+    # 中文相关问题
+    "RUF001",   # 字符串中含易混 unicode 字符(如全角，对 ASCII)
+    "RUF002",   # docstring 中含易混 unicode 字符
+    "RUF003",   # 注释中含易混 unicode 字符
+    "RUF100",   # ruff的noqa重复
+    "S101",     # 使用assert
+    "S104",     # host不能绑定到0.0.0.0
+    "T201",     # 禁用print
+    "TRY003",   # raise时写过长的异常
+    "TRY201",   # 必须抛出具体异常，不能仅抛出Exception
+    "TRY401",   # logging中不能抛出异常对象
+]
+
+
+# ruff 排除的文件/目录：不做 lint 也不 format
+exclude = [
+    ".bzr",                 # Bazaar 版本库目录
+    ".direnv",              # direnv 环境目录
+    ".eggs",                # setuptools egg 构建产物
+    ".git",                 # git 版本库目录
+    ".git-rewrite",         # git 重写历史临时目录
+    ".hg",                  # Mercurial 版本库目录
+    ".ipynb_checkpoints",   # Jupyter notebook 检查点
+    ".mypy_cache",          # mypy 缓存
+    ".nox",                 # nox 测试环境
+    ".pants.d",             # pants 构建缓存
+    ".pyenv",               # pyenv 目录
+    ".pytest_cache",        # pytest 缓存
+    ".pytype",              # pytype 缓存
+    ".ruff_cache",          # ruff 自身缓存
+    ".svn",                 # Subversion 版本库目录
+    ".tox",                 # tox 测试环境
+    ".venv",                # 虚拟环境
+    ".vscode",              # VSCode 配置目录
+    "__pypackages__",       # PEP 582 本地包目录
+    "_build",               # Sphinx 等构建输出
+    "buck-out",             # Buck 构建输出
+    "build",                # 通用构建输出
+    "dist",                 # 打包分发产物
+    "node_modules",         # 前端依赖
+    "site-packages",        # 已安装的第三方包
+    "venv",                 # 虚拟环境(非点号命名)
+    "references",           # 本仓 vendored 的外部参考代码，不该 lint
+    "archive",              # 本仓归档代码，不该 lint
+]
+
+[format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+
+[lint.isort]
+order-by-type = false      # 关掉类型分桶 → 纯字母序，匹配 PyCharm
+case-sensitive = false     # 默认即此，大小写不敏感
+
+[lint.flake8-bugbear]
+# B008要求不能写类似def func(x=func2())这种参数默认值为函数的代码
+# 但FastAPI中这是标准模式，排除
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.Query",
+    "fastapi.Body",
+    "fastapi.Path",
+    "fastapi.Header",
+    "fastapi.Cookie",
+    "fastapi.Form",
+    "fastapi.File",
+    "fastapi.Security",
+]

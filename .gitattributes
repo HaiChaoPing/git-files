@@ -1,0 +1,14 @@
+# 文件行尾统一为lf，但不处理windows脚本
+* text=auto eol=lf
+*.bat text eol=ctlf
+*.ps1 text eol=ctlf
+
+# 将png和pdf作为二进制文件处理
+*.png binary
+*.pdf binary
+
+# uv.lock 等lock文件不开启diff
+*.lock -diff
+
+# github首页的语言统计忽略yarn
+yarn.lock linguist-generated -diff
