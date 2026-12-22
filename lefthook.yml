@@ -1,0 +1,31 @@
+glob_matcher: doublestar
+
+pre-commit:
+  parallel: false
+  commands:
+    trailing-whitespace:
+      run: trailing-whitespace-fixer {staged_files}
+      file_types: text
+
+    end-of-file:
+      run: end-of-file-fixer {staged_files}
+      file_types: text
+
+    check-added-large-files:
+      run: check-added-large-files {staged_files}
+
+    shellcheck:
+      run: shellcheck -e SC1091 {staged_files}
+      file_types: text/x-shellscript
+
+    shfmt:
+      run: shfmt -w {staged_files}
+      file_types: text/x-shellscript
+
+    ruff-check:
+      run: ruff check --fix {staged_files}
+      glob: "**/*.{py,pyi,pyw}"
+
+    ruff-format:
+      run: ruff format {staged_files}
+      glob: "**/*.{py,pyi,pyw}"

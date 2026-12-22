@@ -26,8 +26,6 @@ gm message:
 # 隐藏commit，加上confirm控制
 [confirm("确认message，输入[y/yes]提交：")]
 _gcommit message:
-  @#pre-commit run end-of-file-fixer > /dev/null 2>&1 || true
-  @#git add .
   @git commit -m "{{message}}"
 
 
