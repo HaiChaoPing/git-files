@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/skills.json",
+  "exclude": [
+    "meta-skill",
+    "orca-cli",
+    "orca-computer-use",
+    "orchestration",
+    "quick-learn",
+    "sh-scripts",
+    "agy-customizations",
+    "antigravity-guide",
+    "conversations",
+    "run-workflow",
+    "swarm_monitor",
+    "swarm_pane",
+    "automation",
+    "document_deliverables",
+    "migrate-agent-settings",
+    "migrate-workflows",
+    "swarm"
+  ]
+}
