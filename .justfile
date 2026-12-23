@@ -26,6 +26,8 @@ gm message:
 # 隐藏commit，加上confirm控制
 [confirm("确认message，输入[y/yes]提交：")]
 _gcommit message:
+  @lefthook run pre-commit --command end-of-file > /dev/null 2>&1 || true
+  @git add .
   @git commit -m "{{message}}"
 
 
