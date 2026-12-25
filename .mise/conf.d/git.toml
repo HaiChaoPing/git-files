@@ -1,0 +1,42 @@
+[tasks.gfile]
+description = "追溯文件的提交历史，包括重命名前的记录"
+usage = 'arg "<file>"'
+run = 'git log --follow --oneline -- "$usage_file"'
+
+[tasks.gm]
+description = "暂存仓库改动，查看状态并确认提交"
+usage = 'arg "<message>"'
+quiet = true
+run = [
+  "git add . && git status",
+  { task = "_gcommit", args = [
+    "--",
+    "{{ usage.message }}",
+  ] },
+]
+
+[tasks._gcommit]
+hide = true
+quiet = true
+usage = 'arg "<message>"'
+confirm = { message = "确认提交「{{ usage.message }}」？", default = "no" }
+run = 'git commit -m "$usage_message"'
+
+[tasks.gh]
+description = "将分支的提交历史导出为 Markdown"
+usage = '''
+arg "[branch]" help="默认使用本地 main 分支，没有时使用 HEAD"
+arg "[file]" default="history.md"
+'''
+quiet = true
+run = '''
+branch=${usage_branch:-main}
+if [ -z "${usage_branch:-}" ] && ! git show-ref --verify --quiet refs/heads/main; then
+    branch=HEAD
+fi
+commit=$(git rev-parse --verify --quiet --end-of-options "${branch}^{commit}") || {
+    printf '无法解析分支 %s\n' "$branch" >&2
+    exit 1
+}
+git log --format='- %h %s' "$commit" -- > "$usage_file"
+'''

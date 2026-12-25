@@ -1,0 +1,29 @@
+[tasks.empty-pi]
+description = "启动一个空context的pi，仅有无法省略的system-prompt和最基础的工具定义"
+raw = true
+quiet = true
+run = "pi --no-skills --no-context-files --no-extensions --system-prompt '' --append-system-prompt ''"
+
+[tasks.empty-omp]
+description = "启动一个空context的omp，仅有无法省略的system-prompt和最基础的工具定义"
+raw = true
+quiet = true
+# omp 会把空字符串当成未指定提示词，传一个空格才能覆盖默认提示词。
+run = """
+omp --no-skills --no-rules --no-context-files --no-extensions --system-prompt ' ' \
+    --no-tools --tools read,bash,edit,write --no-title
+"""
+
+[tasks.empty-codex]
+description = "启动一个空context的codex，仅有无法省略的system-prompt和最基础的工具定义"
+raw = true
+quiet = true
+# project_doc_max_bytes 只限制项目文档，Codex 仍会读取 $CODEX_HOME 下的全局 AGENTS.md。
+run = """
+codex -c 'instructions=""' -c 'developer_instructions=""' -c project_doc_max_bytes=0 \
+    -c include_environment_context=false -c include_permissions_instructions=false \
+    -c include_collaboration_mode_instructions=false -c skills.include_instructions=false \
+    -c agents.enabled=false --disable multi_agent_v2 -c tools.experimental_request_user_input.enabled=false \
+    -c web_search=disabled --disable apps --disable plugins --disable hooks --disable memories \
+    --disable goals --disable sleep_tool --disable image_generation --disable view_image
+"""
